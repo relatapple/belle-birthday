@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Belle! 🎉</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', sans-serif;
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,
+    #ff4d9d, #8b5cf6, #22c1c3, #ffb347);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  padding: 35px 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 60px);
+  text-shadow: 3px 4px 0 #00000030;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  background: #fff;
+  color: #ec4899;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px;
+  box-shadow: 0 6px 0 #00000025;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.card {
+  background: #ffffffed;
+  color: #53316d;
+  padding: 25px;
+  border-radius: 25px;
+  margin: 25px auto;
+  box-shadow: 0 10px 30px #00000025;
+}
+
+.hidden {
+  display: none;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 15px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.emoji {
+  font-size: 35px;
+  animation: spin 4s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {transform: rotate(360deg);}
+}
+
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  font-size: 35px;
+  pointer-events: none;
+  animation: floatUp 8s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh) rotate(30deg);
+  }
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+footer {
+  padding: 25px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+  <div id="welcome">
+    <div class="emoji">🎉</div>
+    <h1>HEY BELLE!!</h1>
+    <p class="subtitle">
+      🚨 IMPORTANT ANNOUNCEMENT 🚨
+    </p>
+
+    <div class="card">
+      <h2>Someone is getting older today... 👀</h2>
+      <p>
+        And guess what? It's YOU! 😂
+      </p>
+      <p>
+        I've prepared a little something for you.
+        Ready for the surprise?
+      </p>
+    </div>
+
+    <button onclick="startParty()">
+      OPEN YOUR SURPRISE 🎁
+    </button>
+  </div>
+
+  <div id="party" class="hidden">
+
+    <h1>HAPPY BIRTHDAY BELLE!! 🎂</h1>
+    <p class="subtitle">
+      TODAY IS ALL ABOUT YOU!! 🥳
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <div class="card">
+      <h2>🎊 THE OFFICIAL BIRTHDAY CELEBRATION 🎊</h2>
+
+      <p class="message">
+        Happy Birthday, Belle!! 🥳🎉
+
+        <br><br>
+
+        Hope your special day is filled with happiness,
+        laughter, good food, amazing memories and
+        everything that makes you smile!
+
+        <br><br>
+
+        May this new year of your life bring you
+        countless opportunities, exciting adventures
+        and lots of success.
+
+        <br><br>
+
+        Keep being your awesome self,
+        enjoy your day to the fullest
+        and don't forget to eat LOTS of cake! 🍰
+
+        <br><br>
+
+        Wishing you an absolutely AMAZING birthday!
+        🎈✨
+      </p>
+
+      <h2>YOU DESERVE THE BEST!! 💥</h2>
+    </div>
+
+    <div class="card">
+      <h2>🎂 MAKE A WISH!</h2>
+      <p>
+        Close your eyes, make a wish
+        and imagine blowing out the candles!
+      </p>
+
+      <div style="font-size:65px">🕯️🎂🕯️</div>
+
+      <button onclick="wish()">
+        I MADE A WISH! ✨
+      </button>
+
+      <p id="wishText" class="hidden">
+        🎉 MAY ALL YOUR WISHES COME TRUE!! 🎉
+      </p>
+    </div>
+
+    <button onclick="partyAgain()">
+      MORE CONFETTI!! 🎊
+    </button>
+
+    <div class="card">
+      <h2>ONE LAST THING... 👀</h2>
+      <button onclick="finalSurprise()">
+        DON'T CLICK THIS 💀
+      </button>
+      <p id="finalText" class="hidden">
+        HAHAHA YOU ACTUALLY CLICKED IT!! 😭
+
+        <br><br>
+
+        Anyway, have the BEST birthday, Belle!
+        Now go enjoy your cake!! 🎂😂
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Made with 🎉 and a little bit of chaos.
+  <br>
+  Have an awesome birthday, Belle! 💖
+</footer>
+
+<script>
+function startParty() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("party").classList.remove("hidden");
+
+  partyAgain();
+
+  document.getElementById("party").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function wish() {
+  document.getElementById("wishText").classList.remove("hidden");
+  partyAgain();
+}
+
+function finalSurprise() {
+  document.getElementById("finalText").classList.remove("hidden");
+  partyAgain();
+}
+
+function partyAgain() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let pieces = [];
+
+  for (let i = 0; i < 180; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -Math.random() * canvas.height,
+      size: Math.random() * 9 + 4,
+      speed: Math.random() * 5 + 2,
+      color: ["#ffeb3b", "#ff4081", "#00e5ff",
+              "#76ff03", "#ffffff", "#ff9800"]
+              [Math.floor(Math.random() * 6)]
+    });
+  }
+
+  let frames = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+
+      p.y += p.speed;
+      p.x += Math.sin(p.y / 30);
+
+      if (p.y > canvas.height) {
+        p.y = -10;
+      }
+    });
+
+    frames++;
+
+    if (frames < 150) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  animate();
+}
+
+// Floating balloons
+const balloons = ["🎈", "🎉", "🎊", "✨", "🎈"];
+
+balloons.forEach((emoji, i) => {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.innerText = emoji;
+  b.style.left = (i * 20 + 5) + "%";
+  b.style.animationDelay = (i * 1.3) + "s";
+  document.body.appendChild(b);
+});
+
+window.addEventListener("resize", () => {
+  const canvas = document.getElementById("confetti");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
