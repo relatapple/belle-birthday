@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +7,7 @@
 <title>Happy Birthday Belle! 🎉</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -31,25 +30,27 @@ body {
 
 .container {
   padding: 35px 18px;
-  max-width: 650px;
+  max-width: 700px;
   margin: auto;
 }
 
 h1 {
-  font-size: clamp(38px, 9vw, 60px);
+  font-size: clamp(42px, 10vw, 68px);
   text-shadow: 3px 4px 0 #00000030;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.subtitle {
-  font-size: 18px;
+h2 {
+  font-size: 27px;
 }
+
+.subtitle { font-size: 20px; }
 
 button {
   border: none;
   border-radius: 30px;
-  padding: 15px 28px;
-  background: #fff;
+  padding: 16px 28px;
+  background: white;
   color: #ec4899;
   font-size: 17px;
   font-weight: bold;
@@ -63,26 +64,22 @@ button:hover {
   transform: translateY(-4px) scale(1.04);
 }
 
-button:active {
-  transform: scale(.95);
-}
+button:active { transform: scale(.95); }
 
 .card {
   background: #ffffffed;
   color: #53316d;
-  padding: 25px;
+  padding: 30px 23px;
   border-radius: 25px;
-  margin: 25px auto;
+  margin: 28px auto;
   box-shadow: 0 10px 30px #00000025;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 .cake {
-  font-size: 100px;
-  margin: 15px;
+  font-size: 110px;
+  margin: 20px;
   animation: bounce 1.5s infinite;
 }
 
@@ -92,12 +89,13 @@ button:active {
 }
 
 .message {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 22px;
+  line-height: 1.95;
+  padding: 5px;
 }
 
 .emoji {
-  font-size: 35px;
+  font-size: 40px;
   animation: spin 4s linear infinite;
   display: inline-block;
 }
@@ -130,8 +128,15 @@ button:active {
 
 footer {
   padding: 25px;
-  font-size: 14px;
+  font-size: 15px;
 }
+
+.music-button {
+  background: #53316d;
+  color: white;
+  font-size: 16px;
+}
+
 </style>
 </head>
 
@@ -142,18 +147,23 @@ footer {
 <div class="container">
 
   <div id="welcome">
+
     <div class="emoji">🎉</div>
+
     <h1>HEY BELLE!!</h1>
+
     <p class="subtitle">
       🚨 IMPORTANT ANNOUNCEMENT 🚨
     </p>
 
     <div class="card">
       <h2>Someone is getting older today... 👀</h2>
-      <p>
+
+      <p style="font-size:20px">
         And guess what? It's YOU! 😂
       </p>
-      <p>
+
+      <p style="font-size:19px">
         I've prepared a little something for you.
         Ready for the surprise?
       </p>
@@ -162,18 +172,27 @@ footer {
     <button onclick="startParty()">
       OPEN YOUR SURPRISE 🎁
     </button>
+
   </div>
+
 
   <div id="party" class="hidden">
 
     <h1>HAPPY BIRTHDAY BELLE!! 🎂</h1>
+
     <p class="subtitle">
       TODAY IS ALL ABOUT YOU!! 🥳
     </p>
 
+    <button class="music-button" id="musicBtn"
+      onclick="toggleMusic()">
+      ⏸️ Pause Music
+    </button>
+
     <div class="cake">🎂</div>
 
     <div class="card">
+
       <h2>🎊 THE OFFICIAL BIRTHDAY CELEBRATION 🎊</h2>
 
       <p class="message">
@@ -204,36 +223,48 @@ footer {
       </p>
 
       <h2>YOU DESERVE THE BEST!! 💥</h2>
+
     </div>
 
+
     <div class="card">
+
       <h2>🎂 MAKE A WISH!</h2>
-      <p>
+
+      <p class="message">
         Close your eyes, make a wish
         and imagine blowing out the candles!
       </p>
 
-      <div style="font-size:65px">🕯️🎂🕯️</div>
+      <div style="font-size:75px">
+        🕯️🎂🕯️
+      </div>
 
       <button onclick="wish()">
         I MADE A WISH! ✨
       </button>
 
-      <p id="wishText" class="hidden">
+      <p id="wishText" class="hidden message">
         🎉 MAY ALL YOUR WISHES COME TRUE!! 🎉
       </p>
+
     </div>
+
 
     <button onclick="partyAgain()">
       MORE CONFETTI!! 🎊
     </button>
 
+
     <div class="card">
+
       <h2>ONE LAST THING... 👀</h2>
+
       <button onclick="finalSurprise()">
         DON'T CLICK THIS 💀
       </button>
-      <p id="finalText" class="hidden">
+
+      <p id="finalText" class="hidden message">
         HAHAHA YOU ACTUALLY CLICKED IT!! 😭
 
         <br><br>
@@ -241,11 +272,13 @@ footer {
         Anyway, have the BEST birthday, Belle!
         Now go enjoy your cake!! 🎂😂
       </p>
+
     </div>
 
   </div>
 
 </div>
+
 
 <footer>
   Made with 🎉 and a little bit of chaos.
@@ -253,29 +286,139 @@ footer {
   Have an awesome birthday, Belle! 💖
 </footer>
 
-<script>
-function startParty() {
-  document.getElementById("welcome").classList.add("hidden");
-  document.getElementById("party").classList.remove("hidden");
 
+<script>
+
+// ORIGINAL BIRTHDAY INSTRUMENTAL 🎵
+
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+// Original cheerful melody
+const melody = [
+  523, 659, 784, 659, 698, 784, 880, 784,
+  659, 523, 587, 659, 784, 880, 784, 659,
+  523, 659, 784, 880, 784, 698, 659, 587,
+  523, 587, 659, 784, 659, 587, 523, 659
+];
+
+function playNextNote() {
+  if (!musicPlaying || !audioContext) return;
+
+  const frequency = melody[noteIndex];
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "triangle";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(
+    0.12, audioContext.currentTime + 0.04
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 0.23
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.24);
+
+  noteIndex = (noteIndex + 1) % melody.length;
+
+  musicTimer = setTimeout(playNextNote, 270);
+}
+
+async function startMusic() {
+  if (musicPlaying) return;
+
+  const Audio = window.AudioContext ||
+                window.webkitAudioContext;
+
+  if (!Audio) {
+    alert("Your browser doesn't support this music feature.");
+    return;
+  }
+
+  if (!audioContext) {
+    audioContext = new Audio();
+  }
+
+  await audioContext.resume();
+
+  musicPlaying = true;
+  document.getElementById("musicBtn").innerText =
+    "⏸️ Pause Music";
+
+  playNextNote();
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  clearTimeout(musicTimer);
+
+  document.getElementById("musicBtn").innerText =
+    "▶️ Play Music";
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+
+// OPEN BIRTHDAY SURPRISE
+
+function startParty() {
+
+  document.getElementById("welcome")
+    .classList.add("hidden");
+
+  document.getElementById("party")
+    .classList.remove("hidden");
+
+  startMusic();
   partyAgain();
 
-  document.getElementById("party").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("party")
+    .scrollIntoView({behavior:"smooth"});
 }
+
+
+// WISH BUTTON
 
 function wish() {
-  document.getElementById("wishText").classList.remove("hidden");
+
+  document.getElementById("wishText")
+    .classList.remove("hidden");
+
   partyAgain();
 }
+
+
+// FINAL SURPRISE
 
 function finalSurprise() {
-  document.getElementById("finalText").classList.remove("hidden");
+
+  document.getElementById("finalText")
+    .classList.remove("hidden");
+
   partyAgain();
 }
 
+
+// CONFETTI
+
 function partyAgain() {
+
   const canvas = document.getElementById("confetti");
   const ctx = canvas.getContext("2d");
 
@@ -285,24 +428,34 @@ function partyAgain() {
   let pieces = [];
 
   for (let i = 0; i < 180; i++) {
+
     pieces.push({
       x: Math.random() * canvas.width,
       y: -Math.random() * canvas.height,
       size: Math.random() * 9 + 4,
       speed: Math.random() * 5 + 2,
-      color: ["#ffeb3b", "#ff4081", "#00e5ff",
-              "#76ff03", "#ffffff", "#ff9800"]
-              [Math.floor(Math.random() * 6)]
+      color: [
+        "#ffeb3b",
+        "#ff4081",
+        "#00e5ff",
+        "#76ff03",
+        "#ffffff",
+        "#ff9800"
+      ][Math.floor(Math.random() * 6)]
     });
+
   }
 
   let frames = 0;
 
   function animate() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     pieces.forEach(p => {
+
       ctx.fillStyle = p.color;
+
       ctx.fillRect(p.x, p.y, p.size, p.size);
 
       p.y += p.speed;
@@ -311,6 +464,7 @@ function partyAgain() {
       if (p.y > canvas.height) {
         p.y = -10;
       }
+
     });
 
     frames++;
@@ -320,28 +474,39 @@ function partyAgain() {
     } else {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
+
   }
 
   animate();
 }
 
-// Floating balloons
+
+// FLOATING BALLOONS
+
 const balloons = ["🎈", "🎉", "🎊", "✨", "🎈"];
 
 balloons.forEach((emoji, i) => {
+
   const b = document.createElement("div");
+
   b.className = "balloon";
   b.innerText = emoji;
   b.style.left = (i * 20 + 5) + "%";
   b.style.animationDelay = (i * 1.3) + "s";
+
   document.body.appendChild(b);
+
 });
 
 window.addEventListener("resize", () => {
+
   const canvas = document.getElementById("confetti");
+
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+
 });
+
 </script>
 
 </body>
